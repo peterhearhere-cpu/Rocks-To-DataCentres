@@ -2,535 +2,589 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paleolithic to Singularity — Era 1: The Prehistoric Cave</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Long Climb — Era I: Spark & Tally</title>
   <style>
     :root {
-      --bg-dark: #141210;
-      --panel-bg: #221d19;
-      --panel-border: #3d332a;
-      --accent-gold: #e09f3e;
-      --accent-ember: #d95d39;
-      --text-light: #f4efe6;
-      --text-muted: #b5a898;
+      --bg-void: #0f1115;
+      --panel-bg: #181c24;
+      --panel-border: #2a3140;
+      --accent-amber: #f59e0b;
+      --accent-ember: #ea580c;
+      --accent-teal: #14b8a6;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --slot-bg: #11141a;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Minimal Header */
+    header {
+      height: 54px;
+      padding: 0 18px;
+      background: var(--panel-bg);
+      border-bottom: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .era-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .era-pill {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .era-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button.icon-btn {
+      background: var(--slot-bg);
+      color: var(--text-main);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    button.icon-btn:hover {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    /* Main Diorama Stage */
+    main {
+      flex: 1;
+      position: relative;
+      display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      padding: 16px;
-    }
-
-    #game-wrapper {
-      width: 100%;
-      max-width: 1040px;
-      background: var(--panel-bg);
-      border: 2px solid var(--panel-border);
-      border-radius: 14px;
+      background: radial-gradient(circle at 50% 45%, #1d222d 0%, #0d0f13 100%);
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-      display: flex;
-      flex-direction: column;
     }
 
-    #top-bar {
+    #scene-container {
+      width: 100%;
+      height: 100%;
+      max-width: 1100px;
+      max-height: 680px;
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      padding: 12px 20px;
-      background: #1b1714;
-      border-bottom: 1px solid var(--panel-border);
-      gap: 12px;
+      justify-content: center;
+      padding: 12px;
     }
 
-    .title-group h1 { font-size: 1.15rem; letter-spacing: 0.5px; color: var(--accent-gold); text-transform: uppercase; }
-    .title-group span { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 1px; }
-
-    #timeline-bar { display: flex; align-items: center; gap: 10px; }
-    .timeline-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-right: 4px; }
-
-    .codex-badge {
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: #2b241e;
-      border: 1px solid #4a3e33;
-      color: #6e6256;
-      cursor: default;
-      transition: all 0.25s ease;
+    svg#game-scene {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      background: #14171f;
+      border: 1px solid #262c3a;
+      touch-action: none;
     }
 
-    .codex-badge.unlocked {
-      background: rgba(224, 159, 62, 0.18);
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
+    /* Interactive Hotspot Styling */
+    .hotspot {
       cursor: pointer;
+      transition: filter 0.2s ease;
     }
 
-    .codex-badge.unlocked:hover { background: var(--accent-gold); color: #141210; transform: translateY(-1px); }
-
-    #viewport { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #1f1916; overflow: hidden; }
-    #scene-container, #scene-container svg { width: 100%; height: 100%; display: block; }
-
-    .hotspot { cursor: pointer; transition: filter 0.2s ease; }
-    .hotspot:hover { filter: drop-shadow(0 0 10px rgba(224, 159, 62, 0.85)) brightness(1.15); }
-
-    @keyframes flicker {
-      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
-      50% { transform: scaleY(1.08) scaleX(0.95); opacity: 1; }
+    .hotspot:hover {
+      filter: brightness(1.16) drop-shadow(0 0 8px rgba(245, 158, 11, 0.35));
     }
-    .flame-anim { transform-origin: 480px 410px; animation: flicker 0.75s infinite ease-in-out; }
 
-    #status-banner {
+    .scene-draggable {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .scene-draggable:active {
+      cursor: grabbing;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Floating Hover Legend */
+    #hover-legend {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(15, 17, 21, 0.92);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: var(--text-main);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      z-index: 60;
+      opacity: 0;
+      transform: translate(-50%, -135%);
+      transition: opacity 0.12s ease;
+      white-space: nowrap;
+    }
+
+    #hover-legend.visible {
+      opacity: 1;
+    }
+
+    /* Subtle Caption Toast */
+    #caption-bar {
       position: absolute;
-      top: 16px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(20, 18, 16, 0.88);
+      background: rgba(15, 17, 21, 0.9);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--panel-border);
-      padding: 8px 20px;
-      border-radius: 30px;
-      font-size: 0.92rem;
-      color: var(--text-light);
-      pointer-events: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      max-width: 88%;
       text-align: center;
-      max-width: 85%;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      z-index: 10;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      z-index: 15;
     }
 
-    #era-complete-banner {
-      display: none;
-      position: absolute;
-      bottom: 20px;
-      right: 20px;
-      background: var(--accent-gold);
-      color: #141210;
-      border: none;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      z-index: 10;
+    #caption-bar.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
     }
 
-    #bottom-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 20px;
-      background: #1b1714;
+    /* Bottom Inventory Dock */
+    footer {
+      height: 86px;
+      background: var(--panel-bg);
       border-top: 1px solid var(--panel-border);
-      min-height: 74px;
-    }
-
-    #inventory-section { display: flex; align-items: center; gap: 12px; }
-    .inv-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); }
-    #inventory-slots { display: flex; gap: 10px; }
-
-    .inv-item {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      background: #2b241e;
-      border: 2px solid #4a3e33;
-      border-radius: 8px;
-      color: var(--text-light);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 14px 8px;
+      z-index: 20;
     }
 
-    .inv-item:hover { border-color: var(--accent-gold); }
-    .inv-item.selected {
-      background: rgba(224, 159, 62, 0.22);
-      border-color: var(--accent-gold);
-      box-shadow: 0 0 12px rgba(224, 159, 62, 0.4);
+    .inv-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .inv-slot {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--slot-bg);
+      border: 1.5px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      touch-action: none;
+    }
+
+    .inv-slot.has-item:hover {
+      border-color: #4b5563;
       transform: translateY(-2px);
     }
 
-    .empty-inv { font-size: 0.85rem; color: #6e6256; font-style: italic; }
-
-    #reset-btn {
-      background: transparent;
-      border: 1px solid #4a3e33;
-      color: var(--text-muted);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      cursor: pointer;
+    .inv-slot.selected {
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+      background: rgba(245, 158, 11, 0.08);
     }
-    #reset-btn:hover { border-color: var(--accent-ember); color: var(--accent-ember); }
 
-    #codex-modal {
+    .inv-slot.used-item svg {
+      opacity: 0.72;
+    }
+
+    .inv-slot.bag-highlight {
+      border-color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.14);
+      transform: scale(1.06);
+    }
+
+    .inv-slot-tag {
+      position: absolute;
+      bottom: -16px;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Drag Ghost Element */
+    #drag-ghost {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      pointer-events: none;
+      z-index: 100;
+      transform: translate(-50%, -50%) scale(1.12);
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
       display: none;
+    }
+
+    /* Drop Target Highlights */
+    .drop-ring {
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+
+    .drop-ring.active {
+      opacity: 1;
+    }
+
+    /* Modals & Intro Overlay */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 9, 8, 0.82);
+      background: rgba(8, 10, 14, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex;
       align-items: center;
       justify-content: center;
+      z-index: 50;
       padding: 20px;
-      z-index: 100;
+    }
+
+    .modal-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+
+    .modal-card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--accent-amber);
+    }
+
+    .modal-card p {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Intro Character Card */
+    .intro-art {
+      width: 100%;
+      max-width: 320px;
+      height: 150px;
+      margin: 0 auto 16px;
+      border-radius: 12px;
+      background: #10131a;
+      border: 1px solid #262c3a;
+      overflow: hidden;
+    }
+
+    .speech-bubble {
+      background: #11141a;
+      border: 1px solid #2c3446;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* Bone Tally Puzzle Controls */
+    .tally-dials {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0 20px;
+    }
+
+    .dial-btn {
+      background: #11141a;
+      border: 2px solid #323b4e;
+      border-radius: 12px;
+      width: 84px;
+      height: 104px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .dial-btn:hover {
+      border-color: var(--accent-amber);
+      transform: translateY(-2px);
+    }
+
+    .dial-notches {
+      font-family: monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--accent-amber);
+      margin-bottom: 6px;
+      min-height: 26px;
+      display: flex;
+      align-items: center;
+    }
+
+    .dial-num {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      background: var(--accent-amber);
+      color: #0f1115;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 22px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      color: var(--text-main);
+      border-color: #4b5563;
+    }
+
+    /* Slide-over Field Notes Drawer */
+    #codex-drawer {
+      position: fixed;
+      top: 54px;
+      right: 0;
+      bottom: 86px;
+      width: 320px;
+      max-width: 90vw;
+      background: var(--panel-bg);
+      border-left: 1px solid var(--panel-border);
+      padding: 20px;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 35;
+      overflow-y: auto;
+      box-shadow: -12px 0 35px rgba(0, 0, 0, 0.5);
+    }
+
+    #codex-drawer.open {
+      transform: translateX(0);
     }
 
     .codex-card {
-      background: #251f1a;
-      border: 2px solid var(--accent-gold);
-      border-radius: 14px;
-      max-width: 500px;
-      width: 100%;
-      padding: 28px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      background: var(--slot-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
 
-    .codex-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--accent-gold);
-      background: rgba(224, 159, 62, 0.15);
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 10px;
+    .codex-card h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--accent-amber);
     }
 
-    .codex-card h2 { font-size: 1.5rem; margin-bottom: 4px; color: var(--text-light); }
-    .codex-date { font-size: 0.88rem; color: var(--accent-ember); font-weight: 600; margin-bottom: 16px; }
-    .codex-desc { font-size: 0.98rem; line-height: 1.6; color: #dfd7cc; margin-bottom: 24px; }
-    .codex-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .codex-card p {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
 
-    .btn-wiki {
-      text-decoration: none;
-      background: #332b24;
-      border: 1px solid #57493c;
-      color: var(--text-light);
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+    .codex-link {
+      font-size: 12px;
       font-weight: 600;
+      color: var(--accent-teal);
+      text-decoration: none;
     }
-    .btn-wiki:hover { background: #42372e; }
 
-    .btn-continue {
-      background: var(--accent-gold);
-      color: #141210;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
+    .codex-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+      50% { transform: scale(1.05) rotate(1.5deg); opacity: 1; }
+    }
+
+    .fire-anim {
+      transform-origin: 480px 440px;
+      animation: flicker 1.4s infinite ease-in-out;
     }
   </style>
 </head>
 <body>
 
-  <div id="game-wrapper">
-    <div id="top-bar">
-      <div class="title-group">
-        <h1>Paleolithic to Singularity</h1>
-        <span>ERA 1: THE PREHISTORIC CAVE</span>
-      </div>
-      <div id="timeline-bar">
-        <span class="timeline-label">Discoveries (<span id="progress-count">0</span>/3):</span>
-        <div id="badge-fire" class="codex-badge" onclick="openCodexIfUnlocked('fire')">1. Fire</div>
-        <div id="badge-language" class="codex-badge" onclick="openCodexIfUnlocked('language')">2. Language</div>
-        <div id="badge-tools" class="codex-badge" onclick="openCodexIfUnlocked('tools')">3. Stone Tools</div>
-      </div>
+  <header>
+    <div class="era-badge">
+      <span class="era-pill">Era I</span>
+      <span class="era-title">Spark & Tally</span>
     </div>
-
-    <div id="viewport">
-      <div id="status-banner">Explore the cave. Click objects to gather resources and spark human progress.</div>
-      <div id="scene-container"></div>
-      <button id="era-complete-banner" onclick="advanceEra()">Advance to Era 2: The Agricultural Revolution →</button>
+    <div class="header-actions">
+      <button class="icon-btn" id="btn-sound" title="Toggle Audio">🔊 Sound</button>
+      <button class="icon-btn" id="btn-codex">📖 Info</button>
     </div>
+  </header>
 
-    <div id="bottom-bar">
-      <div id="inventory-section">
-        <span class="inv-label">Inventory:</span>
-        <div id="inventory-slots"></div>
-      </div>
-      <button id="reset-btn" onclick="resetGame()">Reset Progress</button>
-    </div>
-  </div>
+  <main>
+    <div id="scene-container">
+      <svg id="game-scene" viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b101b" />
+            <stop offset="100%" stop-color="#1e293b" />
+          </linearGradient>
 
-  <div id="codex-modal" onclick="closeModalOnBg(event)">
-    <div class="codex-card">
-      <div class="codex-tag">Milestone Unlocked • History Codex</div>
-      <h2 id="modal-title">Discovery Title</h2>
-      <div id="modal-date" class="codex-date">~1,000,000 Years Ago</div>
-      <p id="modal-desc" class="codex-desc">Description goes here.</p>
-      <div class="codex-actions">
-        <a id="modal-link" class="btn-wiki" href="#" target="_blank" rel="noopener noreferrer">Learn More (Wikipedia) ↗</a>
-        <button class="btn-continue" onclick="closeModal()">Continue Exploring</button>
-      </div>
-    </div>
-  </div>
+          <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
+            <stop offset="55%" stop-color="#ea580c" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+          </radialGradient>
 
-  <script>
-    const CODEX_DATA = {
-      fire: {
-        title: "Controlled Fire",
-        date: "~1,000,000 – 400,000 Years Ago",
-        desc: "Mastering fire gave early humans warmth, protection from predators, and the ability to cook food. Cooking unlocked dense calories that fueled rapid brain growth and turned the hearth into humanity's first social gathering place.",
-        url: "https://wikipedia.org"
-      },
-      language: {
-        title: "Symbolic Art & Language",
-        date: "~70,000 – 40,000 Years Ago",
-        desc: "Drawing symbols on cave walls marked the Cognitive Revolution—the moment humans began sharing abstract ideas, stories, and coordinated plans. Symbolic communication allowed knowledge to accumulate across generations rather than being lost.",
-        url: "https://wikipedia.org"
-      },
-      tools: {
-        title: "Precision Stone Tools",
-        date: "~2,600,000 – 300,000 Years Ago",
-Use code with caution.
-desc: "By striking stone against stone with deliberate symmetry, early hominins created sharp hand-axes and scrapers. Toolmaking transformed humans from scavengers into precision engineers, laying the physical foundation for every machine that followed.",
-url: "wikipedia.org"
-}
-};
-// Build Mid-Century Geometric Vector Scene safely via DOM
-function buildCaveScene() {
-const ns = "w3.org";
-const el = (tag, attrs = {}, parent = null) => {
-const node = document.createElementNS(ns, tag);
-for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-if (parent) parent.appendChild(node);
-return node;
-};
-const svg = el("svg", { viewBox: "0 0 960 540" }, document.getElementById("scene-container"));
-const defs = el("defs", {}, svg);
-const fireGrad = el("radialGradient", { id: "fireGlow", cx: "50%", cy: "50%", r: "50%" }, defs);
-el("stop", { offset: "0%", "stop-color": "#ff9f1c", "stop-opacity": "0.5" }, fireGrad);
-el("stop", { offset: "65%", "stop-color": "#d95d39", "stop-opacity": "0.18" }, fireGrad);
-el("stop", { offset: "100%", "stop-color": "#1f1916", "stop-opacity": "0" }, fireGrad);
-const skyGrad = el("linearGradient", { id: "skyGrad", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
-el("stop", { offset: "0%", "stop-color": "#2c4251" }, skyGrad);
-el("stop", { offset: "100%", "stop-color": "#d17a45" }, skyGrad);
-// Cave Exterior & Framing
-el("rect", { width: "960", height: "540", fill: "#261f1b" }, svg);
-el("polygon", { points: "620,60 880,60 920,380 580,380", fill: "url(#skyGrad)" }, svg);
-el("polygon", { points: "580,380 710,230 820,380", fill: "#463832" }, svg);
-el("polygon", { points: "730,380 840,260 920,380", fill: "#352a25" }, svg);
-el("polygon", { points: "0,0 640,0 590,390 0,430", fill: "#362c26" }, svg);
-el("polygon", { points: "870,0 960,0 960,440 890,390", fill: "#2e2520" }, svg);
-el("polygon", { points: "0,0 960,0 960,80 620,70 420,110 0,90", fill: "#211b17" }, svg);
-el("polygon", { points: "0,390 960,380 960,540 0,540", fill: "#2b221d" }, svg);
-el("polygon", { points: "120,420 820,405 900,540 40,540", fill: "#332923" }, svg);
-// Firelight Glow
-el("circle", { id: "scene-fire-glow", cx: "480", cy: "390", r: "300", fill: "url(#fireGlow)", style: "display:none;" }, svg);
-// HOTSPOT 4: Smooth Cave Wall
-const wallGroup = el("g", { id: "hs-wall", class: "hotspot" }, svg);
-wallGroup.onclick = interactWall;
-el("polygon", { points: "120,130 470,115 485,345 110,360", fill: "#524136", stroke: "#3d3028", "stroke-width": "4" }, wallGroup);
-el("polygon", { points: "135,145 455,132 468,330 128,342", fill: "#614d40" }, wallGroup);
-// Revealed Cave Art (Hidden initially)
-const artGroup = el("g", { id: "cave-art", style: "display:none;" }, wallGroup);
-el("polygon", { points: "180,255 245,225 290,250 270,285 190,285", fill: "#1f1713" }, artGroup);
-el("polygon", { points: "245,225 280,210 295,232", fill: "#1f1713" }, artGroup);
-el("line", { x1: "200", y1: "285", x2: "194", y2: "312", stroke: "#1f1713", "stroke-width": "5", "stroke-linecap": "round" }, artGroup);
-el("line", { x1: "265", y1: "285", x2: "272", y2: "312", stroke: "#1f1713", "stroke-width": "5", "stroke-linecap": "round" }, artGroup);
-el("circle", { cx: "355", cy: "220", r: "10", fill: "#d95d39" }, artGroup);
-el("line", { x1: "355", y1: "230", x2: "355", y2: "270", stroke: "#d95d39", "stroke-width": "5", "stroke-linecap": "round" }, artGroup);
-el("line", { x1: "355", y1: "245", x2: "325", y2: "232", stroke: "#d95d39", "stroke-width": "4", "stroke-linecap": "round" }, artGroup);
-el("line", { x1: "355", y1: "270", x2: "340", y2: "302", stroke: "#d95d39", "stroke-width": "4", "stroke-linecap": "round" }, artGroup);
-el("line", { x1: "355", y1: "270", x2: "370", y2: "302", stroke: "#d95d39", "stroke-width": "4", "stroke-linecap": "round" }, artGroup);
-el("line", { x1: "305", y1: "228", x2: "385", y2: "250", stroke: "#f4efe6", "stroke-width": "3", "stroke-linecap": "round" }, artGroup);
-el("circle", { cx: "190", cy: "178", r: "16", fill: "none", stroke: "#e09f3e", "stroke-width": "4" }, artGroup);
-[395, 410, 425].forEach(x => {
-el("line", { x1: x, y1: "164", x2: x, y2: "190", stroke: "#f4efe6", "stroke-width": "4", "stroke-linecap": "round" }, artGroup);
-});
-// HOTSPOT 1: Loose Flint Stone
-const flintGroup = el("g", { id: "hs-flint", class: "hotspot" }, svg);
-flintGroup.onclick = interactFlint;
-el("polygon", { points: "195,455 232,432 262,450 242,476 202,472", fill: "#6c757d", stroke: "#adb5bd", "stroke-width": "2" }, flintGroup);
-el("polygon", { points: "232,432 262,450 238,455", fill: "#ced4da" }, flintGroup);
-// HOTSPOT 2 & 3: Firepit & Kindling
-const fireGroup = el("g", { id: "hs-firepit", class: "hotspot" }, svg);
-fireGroup.onclick = interactFirepit;
-el("ellipse", { cx: "480", cy: "438", rx: "72", ry: "24", fill: "#1f1916", stroke: "#5c4d44", "stroke-width": "4" }, fireGroup);
-el("rect", { x: "436", y: "426", width: "88", height: "12", rx: "5", transform: "rotate(14 480 432)", fill: "#6f4e37" }, fireGroup);
-el("rect", { x: "438", y: "426", width: "88", height: "12", rx: "5", transform: "rotate(-16 480 432)", fill: "#5c3d28" }, fireGroup);
-el("polygon", { points: "460,430 480,404 500,430", fill: "#8c6239" }, fireGroup);
-const flames = el("g", { id: "lit-flames", class: "flame-anim", style: "display:none;" }, fireGroup);
-el("polygon", { points: "480,335 448,425 512,425", fill: "#d95d39" }, flames);
-el("polygon", { points: "480,358 460,425 500,425", fill: "#f77f00" }, flames);
-el("polygon", { points: "480,382 468,425 492,425", fill: "#fcbf49" }, flames);
-// HOTSPOT 5: Stone Anvil & Hammer Cobble
-const stoneGroup = el("g", { id: "hs-stones", class: "hotspot" }, svg);
-stoneGroup.onclick = interactStones;
-el("polygon", { points: "710,455 755,435 835,442 845,472 720,480", fill: "#59524c", stroke: "#7d746d", "stroke-width": "2" }, stoneGroup);
-el("ellipse", { cx: "802", cy: "432", rx: "20", ry: "14", fill: "#8c827a", stroke: "#b5aca4", "stroke-width": "2" }, stoneGroup);
-const handaxe = el("g", { id: "crafted-handaxe", style: "display:none;" }, stoneGroup);
-el("polygon", { points: "735,436 762,408 774,442 750,452", fill: "#adb5bd", stroke: "#f8f9fa", "stroke-width": "2" }, handaxe);
-}
-const defaultState = {
-hasFlint: false,
-flintUsed: false,
-fireLit: false,
-hasCharcoal: false,
-charcoalUsed: false,
-artDrawn: false,
-toolsCrafted: false,
-selectedItem: null
-};
-let state = JSON.parse(localStorage.getItem("paleo_to_singularity_era1")) || { ...defaultState };
-function saveState() { localStorage.setItem("paleo_to_singularity_era1", JSON.stringify(state)); }
-function setStatus(msg) { document.getElementById("status-banner").textContent = msg; }
-function render() {
-document.getElementById("hs-flint").style.display = state.hasFlint ? "none" : "block";
-document.getElementById("lit-flames").style.display = state.fireLit ? "block" : "none";
-document.getElementById("scene-fire-glow").style.display = state.fireLit ? "block" : "none";
-document.getElementById("cave-art").style.display = state.artDrawn ? "block" : "none";
-document.getElementById("crafted-handaxe").style.display = state.toolsCrafted ? "block" : "none";
-let count = 0;
-if (state.fireLit) { document.getElementById("badge-fire").classList.add("unlocked"); count++; }
-else { document.getElementById("badge-fire").classList.remove("unlocked"); }
-if (state.artDrawn) { document.getElementById("badge-language").classList.add("unlocked"); count++; }
-else { document.getElementById("badge-language").classList.remove("unlocked"); }
-if (state.toolsCrafted) {
-document.getElementById("badge-tools").classList.add("unlocked");
-count++;
-document.getElementById("era-complete-banner").style.display = "block";
-} else {
-document.getElementById("badge-tools").classList.remove("unlocked");
-document.getElementById("era-complete-banner").style.display = "none";
-}
-document.getElementById("progress-count").textContent = count;
-const invContainer = document.getElementById("inventory-slots");
-invContainer.innerHTML = "";
-const items = [];
-if (state.hasFlint && !state.flintUsed) items.push({ id: "flint", label: "Sharp Flint" });
-if (state.hasCharcoal && !state.charcoalUsed) items.push({ id: "charcoal", label: "Charred Stick" });
-if (items.length === 0) {
-invContainer.innerHTML = <span class="empty-inv">No active tools held</span>;
-} else {
-items.forEach(item => {
-const btn = document.createElement("div");
-btn.className = "inv-item" + (state.selectedItem === item.id ? " selected" : "");
-btn.textContent = item.label;
-btn.onclick = () => toggleSelectItem(item.id);
-invContainer.appendChild(btn);
-});
-}
-}
-function toggleSelectItem(itemId) {
-if (state.selectedItem === itemId) {
-state.selectedItem = null;
-setStatus("Item deselected.");
-} else {
-state.selectedItem = itemId;
-const name = itemId === "flint" ? "Sharp Flint" : "Charred Stick";
-setStatus(Selected ${name}. Click where you want to use it in the cave.);
-}
-render();
-}
-function interactFlint() {
-if (!state.hasFlint) {
-state.hasFlint = true;
-state.selectedItem = "flint";
-saveState();
-render();
-setStatus("You picked up a Sharp Flint! Try using it on the dry kindling.");
-}
-}
-function interactFirepit() {
-if (!state.fireLit) {
-if (state.selectedItem === "flint") {
-state.fireLit = true;
-state.flintUsed = true;
-state.selectedItem = null;
-saveState();
-render();
-setStatus("Sparks fly! You ignited humanity's first controlled campfire.");
-openCodex("fire");
-} else {
-setStatus("A neat pile of dry kindling and logs. It needs a spark to ignite.");
-}
-return;
-}
-if (!state.hasCharcoal) {
-state.hasCharcoal = true;
-state.selectedItem = "charcoal";
-saveState();
-render();
-setStatus("You pulled a cooled Charred Stick from the fire's edge—perfect for drawing!");
-} else if (!state.charcoalUsed) {
-setStatus("The campfire crackles warmly. Try using your Charred Stick on the smooth cave wall.");
-} else {
-setStatus("The campfire illuminates the cave paintings dancing across the rock wall.");
-}
-}
-function interactWall() {
-if (!state.artDrawn) {
-if (state.selectedItem === "charcoal") {
-state.artDrawn = true;
-state.charcoalUsed = true;
-state.selectedItem = null;
-saveState();
-render();
-setStatus("You sketched symbols and stories onto the stone—humanity's first recorded language!");
-openCodex("language");
-} else {
-setStatus("A broad, smooth slab of cave wall. It looks like an ideal canvas for charcoal.");
-}
-} else {
-setStatus("Your cave symbols tell the story of the hunt to future generations.");
-}
-}
-function interactStones() {
-if (!state.artDrawn) {
-setStatus("A heavy flat stone and a round river cobble. Focus on fire and communication first.");
-return;
-}
-if (!state.toolsCrafted) {
-state.toolsCrafted = true;
-saveState();
-render();
-setStatus("Using the round cobble as a hammerstone, you shaped a razor-sharp hand-axe!");
-openCodex("tools");
-} else {
-setStatus("Your finely knapped stone hand-axe rests on the workbench. Era 1 is complete!");
-}
-}
-function openCodex(key) {
-const data = CODEX_DATA[key];
-if (!data) return;
-document.getElementById("modal-title").textContent = data.title;
-document.getElementById("modal-date").textContent = data.date;
-document.getElementById("modal-desc").textContent = data.desc;
-document.getElementById("modal-link").href = data.url;
-document.getElementById("codex-modal").style.display = "flex";
-}
-function openCodexIfUnlocked(key) {
-if (key === "fire" && state.fireLit) openCodex("fire");
-if (key === "language" && state.artDrawn) openCodex("language");
-if (key === "tools" && state.toolsCrafted) openCodex("tools");
-}
-function closeModal() { document.getElementById("codex-modal").style.display = "none"; }
-function closeModalOnBg(e) { if (e.target.id === "codex-modal") closeModal(); }
-function advanceEra() { alert("Congratulations! Era 1 (Paleolithic Cave) is complete.\n\nNext up to build: Era 2 — The Agricultural Revolution!"); }
-function resetGame() {
-state = { ...defaultState };
-saveState();
-render();
-setStatus("Progress reset. Click the sharp flint on the cave floor to begin again.");
-}
-buildCaveScene();
-render();
-</html>
+          <linearGradient id="caveWallGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#232834" />
+            <stop offset="100%" stop-color="#151820" />
+          </linearGradient>
+        </defs>
+
+        <!-- Night Sky through Cave Mouth -->
+        <rect x="0" y="0" width="960" height="600" fill="url(#skyGrad)" />
+        <circle cx="155" cy="110" r="24" fill="#fef3c7" opacity="0.88" />
+        <circle cx="95" cy="70" r="2" fill="#fff" opacity="0.6" />
+        <circle cx="220" cy="65" r="1.8" fill="#fff" opacity="0.5" />
+        <circle cx="195" cy="160" r="1.5" fill="#fff" opacity="0.7" />
+
+        <!-- Distant Ridges -->
+        <polygon points="0,380 130,270 290,390 0,430" fill="#131926" />
+        <polygon points="120,400 260,300 410,410 120,440" fill="#182030" />
+
+        <!-- Geometric Cave Interior -->
+        <polygon points="240,0 960,0 960,600 180,600 220,390 190,180" fill="url(#caveWallGrad)" />
+        <polygon points="240,0 480,0 410,160 220,180" fill="#1b1f29" />
+        <polygon points="480,0 960,0 960,210 680,190 410,160" fill="#282e3c" />
+
+        <!-- Cave Floor -->
+        <polygon points="0,420 260,395 720,395 960,440 960,600 0,600" fill="#161922" />
+        <polygon points="220,395 710,395 830,520 120,520" fill="#1c202b" />
+
+        <!-- Warm Firelight Aura (Hidden until fire is lit) -->
+        <circle id="fire-aura" cx="480" cy="410" r="330" fill="url(#fireGlow)" class="hidden" />
+
+        <!-- Back Cave Wall Hotspot (Reveals Pictographs when illuminated) -->
+        <g id="hotspot-wall" class="hotspot" data-label="Cave Wall">
+          <polygon points="330,195 620,185 645,355 315,360" fill="#212633" stroke="#2e3546" stroke-width="2" />
+
+          <!-- Faint Unlit Etchings -->
+          <g id="wall-unlit" opacity="0.14" stroke="#9ca3af" stroke-width="2" fill="none">
+            <circle cx="395" cy="270" r="14" />
+            <line x1="475" y1="255" x2="475" y2="285" />
+            <path d="M555,255 A14,14 0 1,0 555,285 A10,10 0 1,1 555,255 Z" />
+          </g>
+
+          <!-- Illuminated Ochre Pictographs: 3 Dots, 5 Tallies, 2 Crescents -->
+          <g id="wall-lit" class="hidden">
+            <!-- Group 1: 3 Ochre Dots -->
+            <g fill="#f59e0b">
+              <circle cx="380" cy="255" r="7" />
+              <circle cx="405" cy="255" r="7" />
+              <circle cx="392" cy="280" r="7" />
+            </g>
+            <!-- Group 2: 5 Ochre Tallies -->
+            <g stroke="#ea580c" stroke-width="4.5" stroke-linecap="round">
+              <line x1="455" y1="250" x2="455" y2="286" />
+              <line x1="468" y1="250" x2="468" y2="286" />
+              <line x1="481" y1="250" x2="481" y2="286" />
+              <line x1="494" y1="250" x2="494"
