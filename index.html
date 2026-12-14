@@ -587,4 +587,889 @@
               <line x1="455" y1="250" x2="455" y2="286" />
               <line x1="468" y1="250" x2="468" y2="286" />
               <line x1="481" y1="250" x2="481" y2="286" />
-              <line x1="494" y1="250" x2="494"
+              <line x1="494" y1="250" x2="494" y2="286" />
+              <line x1="448" y1="278" x2="502" y2="258" />
+            </g>
+            <!-- Group 3: 2 Ochre Crescents -->
+            <g fill="#fbbf24">
+              <path d="M552,248 A14,14 0 1,0 552,276 A10,10 0 1,1 552,248 Z" />
+              <path d="M582,258 A14,14 0 1,0 582,286 A10,10 0 1,1 582,258 Z" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Megalith Exit Door (Right Side) -->
+        <g id="hotspot-door" class="hotspot" data-label="Stone Door">
+          <polygon points="735,215 865,230 875,455 725,440" fill="#0b0d11" />
+          <polygon points="745,228 855,240 855,445 745,432" fill="#14b8a6" opacity="0.16" />
+          <g id="door-slab" style="transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);">
+            <polygon points="735,215 865,230 875,455 725,440" fill="#2c3342" stroke="#3f485c" stroke-width="2" />
+            <polygon points="765,260 835,268 838,405 762,398" fill="#232936" />
+            <circle cx="800" cy="332" r="16" fill="none" stroke="#4b5563" stroke-width="3" />
+          </g>
+        </g>
+
+        <!-- Stone Ledge & Bone Tally Puzzle -->
+        <g id="hotspot-tally" class="hotspot scene-draggable" data-item="tally" data-label="Bone Tally">
+          <circle id="tally-drop-ring" class="drop-ring" cx="650" cy="382" r="64" fill="rgba(20, 184, 166, 0.14)" stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="6 5" />
+          <polygon points="585,375 715,375 730,425 575,425" fill="#262c3a" stroke="#363e52" stroke-width="2" />
+          <g id="tally-scene-artifact" transform="translate(650, 368) rotate(-8)">
+            <rect x="-34" y="-8" width="68" height="16" rx="6" fill="#e5e7eb" />
+            <circle cx="-36" cy="-6" r="7" fill="#e5e7eb" />
+            <circle cx="-36" cy="6" r="7" fill="#e5e7eb" />
+            <circle cx="36" cy="-6" r="7" fill="#e5e7eb" />
+            <circle cx="36" cy="6" r="7" fill="#e5e7eb" />
+            <line x1="-14" y1="-8" x2="-14" y2="8" stroke="#9ca3af" stroke-width="2" />
+            <line x1="0" y1="-8" x2="0" y2="8" stroke="#9ca3af" stroke-width="2" />
+            <line x1="14" y1="-8" x2="14" y2="8" stroke="#9ca3af" stroke-width="2" />
+          </g>
+        </g>
+
+        <!-- Central Fire Hearth -->
+        <g id="hotspot-hearth" class="hotspot" data-label="Cold Hearth">
+          <circle id="hearth-drop-ring" class="drop-ring" cx="480" cy="455" r="74" fill="rgba(245, 158, 11, 0.14)" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 5" />
+
+          <ellipse cx="480" cy="462" rx="64" ry="24" fill="#111318" />
+          <polygon points="415,462 432,446 452,456 440,474" fill="#374151" />
+          <polygon points="448,474 468,464 492,466 485,482" fill="#4b5563" />
+          <polygon points="495,478 518,462 542,468 525,482" fill="#374151" />
+          <polygon points="522,452 542,444 552,460 532,466" fill="#4b5563" />
+          <polygon points="412,448 428,436 446,444 430,456" fill="#4b5563" />
+
+          <!-- Dry Grass & Twigs placed in hearth -->
+          <g id="hearth-tinder" class="hidden">
+            <path d="M452,458 Q480,444 508,458 Q480,468 452,458 Z" fill="#d97706" />
+            <line x1="456" y1="461" x2="504" y2="452" stroke="#92400e" stroke-width="3" stroke-linecap="round" />
+            <line x1="462" y1="451" x2="500" y2="462" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="472" y1="447" x2="488" y2="464" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Active Flame -->
+          <g id="hearth-fire" class="hidden fire-anim">
+            <polygon points="480,382 454,446 480,458 506,446" fill="#ea580c" />
+            <polygon points="480,400 464,445 480,455 496,445" fill="#f59e0b" />
+            <polygon points="480,418 471,445 480,452 489,445" fill="#fef08a" />
+          </g>
+        </g>
+
+        <!-- Collectible 1: Dry Grass & Twigs (Left Floor) -->
+        <g id="item-tinder" class="hotspot scene-draggable" data-item="tinder" data-label="Dry Grass & Twigs">
+          <ellipse cx="290" cy="482" rx="34" ry="13" fill="rgba(0,0,0,0.4)" />
+          <line x1="264" y1="482" x2="316" y2="471" stroke="#92400e" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="268" y1="472" x2="314" y2="483" stroke="#b45309" stroke-width="3" stroke-linecap="round" />
+          <line x1="274" y1="486" x2="306" y2="468" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M275,476 Q290,464 305,476" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" />
+          <path d="M278,480 Q292,470 308,480" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" />
+        </g>
+
+        <!-- Collectible 2: Sharp Flint (Foreground Right) -->
+        <g id="item-flint" class="hotspot scene-draggable" data-item="flint" data-label="Sharp Flint">
+          <ellipse cx="675" cy="498" rx="26" ry="10" fill="rgba(0,0,0,0.4)" />
+          <polygon points="658,496 672,474 694,484 688,502 664,504" fill="#64748b" stroke="#94a3b8" stroke-width="1.5" />
+          <polygon points="672,474 694,484 678,490" fill="#cbd5e1" />
+        </g>
+
+        <!-- Collectible 3: Stone Chisel (Near Left Cave Wall) -->
+        <g id="item-chisel" class="hotspot scene-draggable" data-item="chisel" data-label="Stone Chisel">
+          <ellipse cx="212" cy="436" rx="24" ry="8" fill="rgba(0,0,0,0.42)" />
+          <polygon points="190,434 214,424 236,431 228,440 196,440" fill="#475569" stroke="#94a3b8" stroke-width="1.5" />
+          <polygon points="214,424 236,431 223,433" fill="#e2e8f0" />
+          <line x1="198" y1="432" x2="206" y2="439" stroke="#92400e" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+      </svg>
+
+      <div id="caption-bar"></div>
+    </div>
+  </main>
+
+  <!-- Floating Hover Legend -->
+  <div id="hover-legend"></div>
+
+  <!-- Drag Ghost -->
+  <div id="drag-ghost"></div>
+
+  <!-- Bottom Inventory Bar ("My Bag" — 4 Containers) -->
+  <footer id="bag-bar">
+    <span class="inv-label">My Bag</span>
+    <div class="inv-slot" data-slot="0" id="slot-0"></div>
+    <div class="inv-slot" data-slot="1" id="slot-1"></div>
+    <div class="inv-slot" data-slot="2" id="slot-2"></div>
+    <div class="inv-slot" data-slot="3" id="slot-3"></div>
+  </footer>
+
+  <!-- Paleolithic Character Intro Overlay -->
+  <div id="intro-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="intro-art">
+        <svg viewBox="0 0 320 150" width="100%" height="100%">
+          <rect width="320" height="150" fill="#0f131c" />
+          <circle cx="52" cy="36" r="14" fill="#fef3c7" opacity="0.85" />
+          <polygon points="0,150 0,70 95,150" fill="#1c2230" />
+          <polygon points="180,150 250,45 320,150" fill="#181e2b" />
+          <g transform="translate(155, 78)">
+            <polygon points="-14,52 -18,12 16,10 22,52" fill="#92400e" />
+            <polygon points="-18,12 16,10 10,32 -16,30" fill="#b45309" />
+            <circle cx="0" cy="-6" r="14" fill="#d97706" />
+            <path d="M-14,-8 Q0,-26 14,-6 Q16,8 8,10 Q0,4 -12,8 Z" fill="#292524" />
+            <circle cx="5" cy="-7" r="2" fill="#fef3c7" />
+            <line x1="24" y1="-28" x2="20" y2="52" stroke="#78350f" stroke-width="4" stroke-linecap="round" />
+            <polygon points="24,-38 20,-24 28,-24" fill="#cbd5e1" />
+          </g>
+        </svg>
+      </div>
+      <h2>The Long Climb</h2>
+      <div class="speech-bubble">
+        “Humanity has a long way to go… we haven’t even worked out how to make fire for warmth yet — and it’s freezing some nights, brrrr…”
+      </div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="btn-start-game">Begin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bone Tally Close-up Modal -->
+  <div id="tally-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Carved Bone Tally</h2>
+      <p id="tally-modal-hint">Tap with your Stone Chisel to cut more notches in the bone.</p>
+
+      <div class="tally-dials">
+        <button class="dial-btn" data-dial="0">
+          <span class="dial-notches" id="dial-val-0">|</span>
+          <span class="dial-num">1</span>
+        </button>
+        <button class="dial-btn" data-dial="1">
+          <span class="dial-notches" id="dial-val-1">|</span>
+          <span class="dial-num">2</span>
+        </button>
+        <button class="dial-btn" data-dial="2">
+          <span class="dial-notches" id="dial-val-2">|</span>
+          <span class="dial-num">3</span>
+        </button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="primary-btn" id="btn-store-tally">Keep in My Bag</button>
+        <button class="secondary-btn" id="btn-close-tally">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Era Complete Modal -->
+  <div id="win-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Era I Complete!</h2>
+      <p>Fire mastered, walls read, and a bone notched to perfection. Next stop: invention of the wheel—or at least a warmer cave.</p>
+      <div class="modal-actions">
+        <button class="primary-btn" id="btn-replay">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Field Notes Drawer -->
+  <aside id="codex-drawer">
+    <h3 style="margin-top:0; font-size:16px;">Field Notes</h3>
+    <div class="codex-card">
+      <h4>Ochre Cave Art</h4>
+      <p>Early artists ground iron-rich rock into red and yellow ochre to paint animals, hands, and counting marks on cave walls.</p>
+      <a class="codex-link" href="https://en.wikipedia.org/wiki/Cave_painting" target="_blank" rel="noopener">Wikipedia: Cave painting →</a>
+    </div>
+    <div class="codex-card">
+      <h4>Making Fire</h4>
+      <p>Striking flint sparks onto dry grass and twigs gave humans warmth, safety, and cooked food.</p>
+      <a class="codex-link" href="https://en.wikipedia.org/wiki/Control_of_fire_by_early_humans" target="_blank" rel="noopener">Wikipedia: Control of fire →</a>
+    </div>
+    <div class="codex-card">
+      <h4>Stone Tools & Bone Tallies</h4>
+      <p>Knapped stone burins and chisels carved notches into bones like the Ishango bone to track days and lunar cycles.</p>
+      <a class="codex-link" href="https://en.wikipedia.org/wiki/Tally_stick" target="_blank" rel="noopener">Wikipedia: Tally stick →</a>
+    </div>
+  </aside>
+
+  <script>
+    // --- Game State ---
+    const state = {
+      inventory: [],       // Permanent 4-slot collection in "My Bag": ['tinder', 'flint', 'chisel', 'tally']
+      usedItems: {},       // Tracks items already applied in scene
+      selectedItem: null,  // Currently active item id in bag
+      tinderPlaced: false,
+      fireLit: false,
+      tallyValues: [1, 1, 1],
+      tallySolution: [3, 5, 2],
+      tallySolved: false,
+      soundEnabled: true
+    };
+
+    // --- Item SVG Icons ---
+    const ITEM_DEFS = {
+      tinder: {
+        name: "Grass & Twigs",
+        svg: `<svg width="36" height="36" viewBox="0 0 36 36">
+                <line x1="6" y1="26" x2="30" y2="12" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+                <line x1="8" y1="14" x2="29" y2="25" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M10,20 Q18,10 26,20" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12,24 Q20,15 28,23" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>`
+      },
+      flint: {
+        name: "Sharp Flint",
+        svg: `<svg width="36" height="36" viewBox="0 0 36 36">
+                <polygon points="8,26 16,8 29,16 25,29 11,30" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+                <polygon points="16,8 29,16 19,20" fill="#e2e8f0"/>
+              </svg>`
+      },
+      chisel: {
+        name: "Stone Chisel",
+        svg: `<svg width="36" height="36" viewBox="0 0 36 36">
+                <polygon points="7,25 18,11 29,16 24,25 11,28" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+                <polygon points="18,11 29,16 21,18" fill="#f1f5f9"/>
+                <line x1="11" y1="22" x2="16" y2="27" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>`
+      },
+      tally: {
+        name: "Bone Tally",
+        svg: `<svg width="36" height="36" viewBox="0 0 36 36">
+                <g transform="translate(18,18) rotate(-32)">
+                  <rect x="-13" y="-3.5" width="26" height="7" rx="3" fill="#e5e7eb"/>
+                  <circle cx="-14" cy="-2.5" r="3" fill="#e5e7eb"/>
+                  <circle cx="-14" cy="2.5" r="3" fill="#e5e7eb"/>
+                  <circle cx="14" cy="-2.5" r="3" fill="#e5e7eb"/>
+                  <circle cx="14" cy="2.5" r="3" fill="#e5e7eb"/>
+                  <line x1="-5" y1="-3.5" x2="-5" y2="3.5" stroke="#6b7280" stroke-width="1.4"/>
+                  <line x1="0" y1="-3.5" x2="0" y2="3.5" stroke="#6b7280" stroke-width="1.4"/>
+                  <line x1="5" y1="-3.5" x2="5" y2="3.5" stroke="#6b7280" stroke-width="1.4"/>
+                </g>
+              </svg>`
+      }
+    };
+
+    // --- Synthesized Web Audio Foley ---
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, type, duration, vol = 0.15) {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(vol, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    }
+
+    function playSpark() {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      const bufferSize = ctx.sampleRate * 0.18;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.04));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.28, ctx.currentTime);
+      noise.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+    }
+
+    function playBoneCarve() {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      const bufferSize = ctx.sampleRate * 0.09;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.025));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1900, ctx.currentTime);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.22, ctx.currentTime);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+    }
+
+    function playDoorRumble() {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(72, ctx.currentTime);
+      osc.frequency.linearRampToValueAtTime(42, ctx.currentTime + 0.85);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.9);
+    }
+
+    function playChime() {
+      playTone(523.25, 'sine', 0.25, 0.14);
+      setTimeout(() => playTone(659.25, 'sine', 0.25, 0.14), 110);
+      setTimeout(() => playTone(783.99, 'sine', 0.4, 0.16), 220);
+    }
+
+    // --- Caption Feedback ---
+    let captionTimer = null;
+    const captionEl = document.getElementById('caption-bar');
+    function showCaption(text) {
+      captionEl.textContent = text;
+      captionEl.classList.add('visible');
+      clearTimeout(captionTimer);
+      captionTimer = setTimeout(() => {
+        captionEl.classList.remove('visible');
+      }, 3400);
+    }
+
+    // --- Floating Hover Legend ---
+    const legendEl = document.getElementById('hover-legend');
+    function showLegend(text, x, y) {
+      legendEl.textContent = text;
+      legendEl.style.left = `${x}px`;
+      legendEl.style.top = `${y}px`;
+      legendEl.classList.add('visible');
+    }
+
+    function hideLegend() {
+      legendEl.classList.remove('visible');
+    }
+
+    function getDynamicLabel(el) {
+      if (el.id === 'hotspot-hearth') {
+        if (state.fireLit) return 'Warm Fire';
+        if (state.tinderPlaced) return 'Hearth with Kindling';
+        return 'Cold Hearth';
+      }
+      if (el.id === 'hotspot-wall') {
+        return state.fireLit ? 'Glowing Pictographs' : 'Dark Cave Wall';
+      }
+      if (el.id === 'hotspot-door') {
+        return state.tallySolved ? 'Open Passage' : 'Sealed Stone Door';
+      }
+      return el.dataset.label || '';
+    }
+
+    document.querySelectorAll('.hotspot').forEach(el => {
+      el.addEventListener('pointerenter', (e) => {
+        if (dragState.active) return;
+        showLegend(getDynamicLabel(el), e.clientX, e.clientY);
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (dragState.active) {
+          hideLegend();
+          return;
+        }
+        showLegend(getDynamicLabel(el), e.clientX, e.clientY);
+      });
+      el.addEventListener('pointerleave', hideLegend);
+    });
+
+    // --- Inventory ("My Bag" — 4 Slots) Rendering ---
+    function renderInventory() {
+      for (let i = 0; i < 4; i++) {
+        const slot = document.getElementById(`slot-${i}`);
+        const itemId = state.inventory[i];
+        slot.innerHTML = '';
+        slot.classList.remove('has-item', 'selected', 'used-item');
+
+        if (itemId) {
+          const isUsed = !!state.usedItems[itemId];
+          slot.classList.add('has-item');
+          if (isUsed) slot.classList.add('used-item');
+          if (state.selectedItem === itemId) slot.classList.add('selected');
+          slot.innerHTML = `
+            ${ITEM_DEFS[itemId].svg}
+            <span class="inv-slot-tag">${ITEM_DEFS[itemId].name}${isUsed ? ' ✓' : ''}</span>
+          `;
+        }
+      }
+    }
+
+    function addToInventory(itemId) {
+      if (state.inventory.includes(itemId)) return false;
+      state.inventory.push(itemId);
+      renderInventory();
+      return true;
+    }
+
+    function hasCarvingTool() {
+      return state.inventory.includes('chisel') || state.selectedItem === 'chisel';
+    }
+
+    // --- Core Item-on-Hearth Action ---
+    function applyItemToHearth(itemId) {
+      if (state.fireLit) {
+        showCaption("Blazing nicely—no need to feed it your whole bag.");
+        return true;
+      }
+
+      if (itemId === 'tinder') {
+        if (!state.tinderPlaced) {
+          state.tinderPlaced = true;
+          state.usedItems.tinder = true;
+          state.selectedItem = null;
+          document.getElementById('item-tinder').classList.add('hidden');
+          document.getElementById('hearth-tinder').classList.remove('hidden');
+          playTone(220, 'triangle', 0.16, 0.15);
+          renderInventory();
+          showCaption("Dry grass and twigs arranged. Now all it needs is a spark of genius.");
+        } else {
+          showCaption("The kindling is already waiting for a spark.");
+        }
+        return true;
+      }
+
+      if (itemId === 'flint') {
+        if (!state.tinderPlaced) {
+          playSpark();
+          showCaption("Sparks fly onto bare stone and die. Try adding dry grass and twigs first!");
+          return true;
+        }
+        state.fireLit = true;
+        state.usedItems.flint = true;
+        state.selectedItem = null;
+        document.getElementById('item-flint').classList.add('hidden');
+        document.getElementById('hearth-fire').classList.remove('hidden');
+        document.getElementById('fire-aura').classList.remove('hidden');
+        document.getElementById('wall-unlit').classList.add('hidden');
+        document.getElementById('wall-lit').classList.remove('hidden');
+        playSpark();
+        setTimeout(() => playChime(), 160);
+        renderInventory();
+        showCaption("Let there be light! The warm glow reveals markings on the back wall.");
+        return true;
+      }
+
+      if (itemId === 'chisel') {
+        playTone(190, 'triangle', 0.14, 0.12);
+        showCaption("A stone chisel won't burn—try using it to carve the Bone Tally.");
+        return true;
+      }
+
+      if (itemId === 'tally') {
+        playTone(150, 'sine', 0.15, 0.12);
+        showCaption("Burning your only calendar seems shortsighted.");
+        return true;
+      }
+
+      return false;
+    }
+
+    // --- Core Item-on-Bone-Tally Action ---
+    function applyItemToTally(itemId) {
+      if (itemId === 'chisel') {
+        state.selectedItem = 'chisel';
+        renderInventory();
+        openTallyModal();
+        showCaption("Stone chisel ready! Tap to carve notches into the bone.");
+        return true;
+      }
+      if (itemId === 'flint') {
+        playTone(260, 'sine', 0.12, 0.12);
+        showCaption("Too blunt for fine carving—look for a sharper stone chisel.");
+        return true;
+      }
+      showCaption("That won't carve notches into bone.");
+      return true;
+    }
+
+    // --- Unified Drag & Drop (Direct Scene Items + My Bag Slots) ---
+    const dragGhost = document.getElementById('drag-ghost');
+    const hearthDropRing = document.getElementById('hearth-drop-ring');
+    const tallyDropRing = document.getElementById('tally-drop-ring');
+    const hearthEl = document.getElementById('hotspot-hearth');
+    const tallyEl = document.getElementById('hotspot-tally');
+    const bagBarEl = document.getElementById('bag-bar');
+    const sceneSvg = document.getElementById('game-scene');
+
+    const dragState = {
+      active: false,
+      sourceType: null, // 'bag' | 'scene'
+      itemId: null,
+      sceneEl: null,
+      nextSibling: null,
+      startX: 0,
+      startY: 0,
+      hasMoved: false
+    };
+
+    function isOverElement(clientX, clientY, targetEl, pad = 18) {
+      const rect = targetEl.getBoundingClientRect();
+      return (
+        clientX >= rect.left - pad &&
+        clientX <= rect.right + pad &&
+        clientY >= rect.top - pad &&
+        clientY <= rect.bottom + pad
+      );
+    }
+
+    function highlightBagSlots(active) {
+      document.querySelectorAll('.inv-slot').forEach(s => {
+        s.classList.toggle('bag-highlight', active);
+      });
+    }
+
+    // Prevent right-click context menu on draggable elements & bag
+    document.querySelectorAll('.scene-draggable, .inv-slot').forEach(el => {
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+    });
+
+    // 1) Drag from "My Bag" slots
+    document.querySelectorAll('.inv-slot').forEach(slot => {
+      slot.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        const idx = Number(slot.dataset.slot);
+        const itemId = state.inventory[idx];
+        if (!itemId) return;
+
+        dragState.active = true;
+        dragState.sourceType = 'bag';
+        dragState.itemId = itemId;
+        dragState.sceneEl = null;
+        dragState.startX = e.clientX;
+        dragState.startY = e.clientY;
+        dragState.hasMoved = false;
+      });
+    });
+
+    // 2) Direct drag from Scene Items
+    document.querySelectorAll('.scene-draggable').forEach(el => {
+      el.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        e.stopPropagation();
+        dragState.active = true;
+        dragState.sourceType = 'scene';
+        dragState.itemId = el.dataset.item;
+        dragState.sceneEl = el;
+        dragState.nextSibling = el.nextSibling;
+        dragState.startX = e.clientX;
+        dragState.startY = e.clientY;
+        dragState.hasMoved = false;
+      });
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!dragState.active) return;
+      const dx = e.clientX - dragState.startX;
+      const dy = e.clientY - dragState.startY;
+
+      if (!dragState.hasMoved && Math.hypot(dx, dy) > 8) {
+        dragState.hasMoved = true;
+        hideLegend();
+
+        if (dragState.sourceType === 'scene' && dragState.sceneEl) {
+          // Move dragged SVG element to top layer so it renders above other props
+          sceneSvg.appendChild(dragState.sceneEl);
+          dragState.sceneEl.style.opacity = '0.95';
+        } else {
+          dragGhost.innerHTML = ITEM_DEFS[dragState.itemId].svg;
+          dragGhost.style.display = 'block';
+        }
+
+        if (!state.fireLit && (dragState.itemId === 'tinder' || dragState.itemId === 'flint')) {
+          hearthDropRing.classList.add('active');
+        }
+        if (dragState.itemId === 'chisel') {
+          tallyDropRing.classList.add('active');
+        }
+        if (dragState.sourceType === 'scene' && !state.inventory.includes(dragState.itemId)) {
+          highlightBagSlots(true);
+        }
+      }
+
+      if (dragState.hasMoved) {
+        if (dragState.sourceType === 'scene' && dragState.sceneEl) {
+          const rect = sceneSvg.getBoundingClientRect();
+          const scaleX = 960 / rect.width;
+          const scaleY = 600 / rect.height;
+          dragState.sceneEl.setAttribute('transform', `translate(${dx * scaleX}, ${dy * scaleY})`);
+        } else {
+          dragGhost.style.left = `${e.clientX}px`;
+          dragGhost.style.top = `${e.clientY}px`;
+        }
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!dragState.active) return;
+
+      const wasDragged = dragState.hasMoved;
+      const itemId = dragState.itemId;
+      const sourceType = dragState.sourceType;
+      const sceneEl = dragState.sceneEl;
+      const nextSibling = dragState.nextSibling;
+
+      // Reset drag visuals & restore SVG layer order
+      dragGhost.style.display = 'none';
+      hearthDropRing.classList.remove('active');
+      tallyDropRing.classList.remove('active');
+      highlightBagSlots(false);
+
+      if (sceneEl) {
+        sceneEl.removeAttribute('transform');
+        sceneEl.style.opacity = '';
+        if (nextSibling && nextSibling.parentNode === sceneSvg) {
+          sceneSvg.insertBefore(sceneEl, nextSibling);
+        }
+      }
+
+      dragState.active = false;
+      dragState.hasMoved = false;
+      dragState.sceneEl = null;
+
+      if (!wasDragged) {
+        // Treat as clean tap/click
+        if (sourceType === 'bag') {
+          state.selectedItem = (state.selectedItem === itemId) ? null : itemId;
+          playTone(320, 'sine', 0.08, 0.1);
+          renderInventory();
+          if (state.selectedItem) {
+            if (itemId === 'chisel') {
+              showCaption("Stone Chisel ready. Tap or drag onto the Bone Tally.");
+            } else if (itemId === 'tally') {
+              openTallyModal();
+            } else {
+              showCaption(`${ITEM_DEFS[itemId].name} ready. Tap or drag onto the hearth.`);
+            }
+          }
+        } else if (sourceType === 'scene') {
+          handleSceneItemClick(itemId);
+        }
+        return;
+      }
+
+      // Check drop onto Hearth
+      if (isOverElement(e.clientX, e.clientY, hearthEl, 24)) {
+        if (sourceType === 'scene') {
+          addToInventory(itemId);
+        }
+        applyItemToHearth(itemId);
+        return;
+      }
+
+      // Check drop onto Bone Tally
+      if (itemId !== 'tally' && isOverElement(e.clientX, e.clientY, tallyEl, 20)) {
+        if (sourceType === 'scene') {
+          addToInventory(itemId);
+          if (itemId === 'chisel') {
+            document.getElementById('item-chisel').classList.add('hidden');
+          }
+        }
+        applyItemToTally(itemId);
+        return;
+      }
+
+      // Check drop from Scene into My Bag
+      if (sourceType === 'scene' && isOverElement(e.clientX, e.clientY, bagBarEl, 12)) {
+        collectSceneItemToBag(itemId);
+      }
+    });
+
+    window.addEventListener('pointercancel', () => {
+      if (!dragState.active) return;
+      if (dragState.sceneEl) {
+        dragState.sceneEl.removeAttribute('transform');
+        dragState.sceneEl.style.opacity = '';
+        if (dragState.nextSibling && dragState.nextSibling.parentNode === sceneSvg) {
+          sceneSvg.insertBefore(dragState.sceneEl, dragState.nextSibling);
+        }
+      }
+      dragGhost.style.display = 'none';
+      hearthDropRing.classList.remove('active');
+      tallyDropRing.classList.remove('active');
+      highlightBagSlots(false);
+      dragState.active = false;
+      dragState.hasMoved = false;
+      dragState.sceneEl = null;
+    });
+
+    // --- Scene Item Click / Collect Helpers ---
+    function collectSceneItemToBag(itemId) {
+      if (itemId === 'tinder') {
+        addToInventory('tinder');
+        document.getElementById('item-tinder').classList.add('hidden');
+        playTone(440, 'triangle', 0.12);
+        showCaption("Dry grass and twigs stowed in My Bag—nature’s firestarter.");
+      } else if (itemId === 'flint') {
+        addToInventory('flint');
+        document.getElementById('item-flint').classList.add('hidden');
+        playTone(620, 'sine', 0.1);
+        showCaption("Sharp flint added to My Bag. Mind your thumbs.");
+      } else if (itemId === 'chisel') {
+        addToInventory('chisel');
+        document.getElementById('item-chisel').classList.add('hidden');
+        playTone(540, 'triangle', 0.12);
+        showCaption("Stone Chisel added to My Bag—ideal for carving bone.");
+      } else if (itemId === 'tally') {
+        addToInventory('tally');
+        playTone(480, 'triangle', 0.12);
+        showCaption("Bone Tally added to My Bag.");
+      }
+    }
+
+    function handleSceneItemClick(itemId) {
+      if (itemId === 'tinder' || itemId === 'flint' || itemId === 'chisel') {
+        collectSceneItemToBag(itemId);
+      } else if (itemId === 'tally') {
+        if (state.selectedItem && state.selectedItem !== 'tally' && state.selectedItem !== 'chisel') {
+          applyItemToTally(state.selectedItem);
+          return;
+        }
+        openTallyModal();
+      }
+    }
+
+    // --- Other Scene Hotspots ---
+    document.getElementById('hotspot-hearth').addEventListener('click', () => {
+      if (state.selectedItem) {
+        applyItemToHearth(state.selectedItem);
+        return;
+      }
+
+      if (state.fireLit) {
+        showCaption("A cozy fire crackles—now this cave feels almost habitable.");
+      } else if (state.tinderPlaced) {
+        showCaption("Dry grass and twigs are ready. Drag or tap the flint to strike a spark.");
+      } else {
+        showCaption("A cold stone hearth. Needs dry grass and twigs first.");
+      }
+    });
+
+    document.getElementById('hotspot-wall').addEventListener('click', () => {
+      if (!state.fireLit) {
+        playTone(160, 'sine', 0.15, 0.1);
+        showCaption("Too dark to see anything—unless you have night vision.");
+      } else {
+        playTone(540, 'sine', 0.14, 0.12);
+        showCaption("Glowing ochre symbols: 3 dots, 5 tallies, and 2 moons.");
+      }
+    });
+
+    document.getElementById('hotspot-door').addEventListener('click', () => {
+      if (!state.tallySolved) {
+        playTone(110, 'sawtooth', 0.18, 0.14);
+        showCaption("A solid slab of rock. Even a cave bear couldn’t budge it.");
+      } else {
+        document.getElementById('win-modal').classList.remove('hidden');
+      }
+    });
+
+    // --- Bone Tally Puzzle Modal ---
+    const tallyModal = document.getElementById('tally-modal');
+    const tallyHintEl = document.getElementById('tally-modal-hint');
+
+    function openTallyModal() {
+      playTone(360, 'sine', 0.1);
+      if (hasCarvingTool()) {
+        tallyHintEl.textContent = "Tap with your Stone Chisel to cut more notches in the bone.";
+      } else {
+        tallyHintEl.textContent = "Smooth bone—you’ll need a sharp stone tool from the cave to carve notches.";
+      }
+      tallyModal.classList.remove('hidden');
+    }
+
+    document.getElementById('btn-close-tally').addEventListener('click', () => {
+      tallyModal.classList.add('hidden');
+    });
+
+    document.getElementById('btn-store-tally').addEventListener('click', () => {
+      if (addToInventory('tally')) {
+        playTone(480, 'triangle', 0.12);
+        showCaption("Bone Tally tucked safely into My Bag.");
+      } else {
+        showCaption("Already in My Bag!");
+      }
+      tallyModal.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.dial-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.tallySolved) return;
+
+        if (!hasCarvingTool()) {
+          playTone(145, 'sine', 0.14, 0.12);
+          tallyHintEl.textContent = "Your fingernails won't scratch bone! Collect the Stone Chisel first.";
+          showCaption("You need a stone tool to cut notches into the bone.");
+          return;
+        }
+
+        const idx = Number(btn.dataset.dial);
+        state.tallyValues[idx] = (state.tallyValues[idx] % 6) + 1;
+        const count = state.tallyValues[idx];
+
+        document.getElementById(`dial-val-${idx}`).textContent = '|'.repeat(count);
+        btn.querySelector('.dial-num').textContent = count;
+        playBoneCarve();
+
+        if (
+          state.tallyValues[0] === state.tallySolution[0] &&
+          state.tallyValues[1] === state.tallySolution[1] &&
+          state.tallyValues[2] === state.tallySolution[2]
+        ) {
+          state.tallySolved = true;
+          addToInventory('tally');
+          state.usedItems.tally = true;
+          state.usedItems.chisel = true;
+          state.selectedItem = null;
+          renderInventory();
+          playDoorRumble();
+          setTimeout(() => {
+            tallyModal.classList.add('hidden');
+            document.getElementById('door-slab').style.transform = 'translateX(125px)';
+            playChime();
+            showCaption("3, 5, 2! Deep stone gears rumble as the passage slides open.");
+          }, 360);
+        }
+      });
+    });
+
+    // --- Intro Modal ---
+    document.getElementById('btn-start-game').addEventListener('click', () => {
+      getAudioCtx();
+      playTone(440, 'sine', 0.16, 0.12);
+      document.getElementById('intro-modal').classList.add('hidden');
+      showCaption("Find dry grass, twigs, and flint to warm this freezing cave.");
+    });
+
+    // --- Header & Drawer Controls ---
+    const codexDrawer = document.getElementById('codex-drawer');
+    document.getElementById('btn-codex').addEventListener('click', () => {
+      codexDrawer.classList.toggle('open');
+    });
+
+    const soundBtn = document.getElementById('btn-sound');
+    soundBtn.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      soundBtn.textContent = state.soundEnabled ? '🔊 Sound' : '🔇 Muted';
+    });
+
+    document.getElementById('btn-replay').addEventListener('click', () => {
+      location.reload();
+    });
+
+    // Initialize
+    renderInventory();
+  </script>
+</body>
+</html>
